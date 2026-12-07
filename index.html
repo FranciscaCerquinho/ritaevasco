@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rita e Vasco · 08 de Maio de 2027</title>
+<meta name="description" content="Convidamo-vos para o nosso casamento. 08 de Maio de 2027, 14h30.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Slab:wght@300;400;500&family=Noto+Serif:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+  /* Euripides: se colocares o ficheiro em fonts/euripides.woff2 é usado automaticamente.
+     Caso contrário, usa Josefin Slab como alternativa. */
+  @font-face {
+    font-family: "Euripides";
+    src: url("fonts/euripides.woff2") format("woff2"), url("fonts/euripides.otf") format("opentype");
+    font-display: swap;
+  }
+
+  :root {
+    --red: #ae3e46;
+    --text: #c14d51;
+    --cream: #fdfaf6;
+    --gold: #e8bd45;
+    --gold-ink: #6b2128;
+    --title: "Euripides", "Josefin Slab", Georgia, serif;
+    --body: "Noto Serif", Georgia, serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-snap-type: y proximity; scroll-behavior: smooth; }
+  body {
+    font-family: var(--body);
+    background: var(--cream);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2 { font-family: var(--title); font-weight: 500; text-transform: uppercase; color: var(--red); }
+
+  /* ---------- Navegação ---------- */
+  nav {
+    position: fixed; top: 0; right: 0; z-index: 10;
+    display: flex; gap: clamp(1.2rem, 3vw, 3.2rem);
+    padding: 2rem clamp(1.2rem, 4vw, 4.5rem);
+    --nav: var(--red);
+  }
+  nav.on-red { --nav: #fff; }
+  nav a {
+    color: var(--nav); text-decoration: none;
+    font-size: .85rem; letter-spacing: .2em; text-transform: uppercase;
+    padding-bottom: .35rem; border-bottom: 2px solid transparent;
+    transition: color .3s, border-color .3s;
+  }
+  nav a.active { border-bottom-color: var(--gold); }
+
+  .tag {
+    position: absolute; right: clamp(1.2rem, 4vw, 4.5rem); bottom: 1.6rem;
+    font-size: .8rem; letter-spacing: .25em; text-transform: uppercase;
+    color: var(--red); opacity: .45; z-index: 2;
+  }
+  .red .tag { color: #fff; opacity: .5; }
+
+  section {
+    position: relative; min-height: 100vh; min-height: 100svh;
+    scroll-snap-align: start; overflow: hidden;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .red { background: var(--red); color: #fff; }
+  .red h2 { color: #fff; }
+
+  /* ---------- 01 Início ---------- */
+  #inicio { align-items: center; text-align: center; justify-content: flex-start; padding-top: 11vh; }
+  #inicio::before {
+    content: ""; position: absolute; inset: 0;
+    background: url("img/mesa.png") center bottom / cover no-repeat;
+    pointer-events: none;
+  }
+  #inicio > *:not(.tag) { position: relative; }
+  #inicio h1 { font-size: min(9vw, 14vh); letter-spacing: .04em; line-height: 1; }
+  .convite {
+    margin-top: 5vh;
+    font-size: clamp(.7rem, 1.1vw, .95rem); letter-spacing: .32em; text-transform: uppercase;
+  }
+  .data { margin-top: 2.5vh; font-size: min(2.1vw, 3.4vh); }
+  .locais { margin-top: 1.2vh; font-size: min(1.9vw, 3.1vh); padding: 0 1rem; }
+
+  /* ---------- 02 Vamos casar ---------- */
+  #historia {
+    display: grid; grid-template-columns: 1fr 1fr; align-items: center;
+    gap: clamp(2rem, 6vw, 7rem); padding: 6rem clamp(1.5rem, 9vw, 9rem);
+  }
+  .eyebrow { font-size: .85rem; letter-spacing: .3em; text-transform: uppercase; }
+  #historia h2 { font-size: clamp(3rem, 7.5vw, 7rem); line-height: 1.02; margin: 1rem 0 2.5rem; }
+  #historia p { font-size: clamp(1rem, 1.55vw, 1.45rem); line-height: 1.6; max-width: 34ch; }
+  #historia p + p { margin-top: 1rem; font-style: italic; }
+  .wave { display: block; margin-top: 3.2rem; width: min(60%, 360px); height: auto; }
+  .moldura {
+    justify-self: end; width: min(100%, 520px);
+    border: 2px solid var(--red); border-radius: 36px; padding: 16px;
+  }
+  .moldura img { display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: 50% 30%; border-radius: 24px; }
+
+  /* ---------- 03 O casamento ---------- */
+  #casamento { align-items: center; text-align: center; }
+  #casamento h2 { font-size: clamp(2.4rem, 6vw, 5.5rem); letter-spacing: .02em; margin-bottom: clamp(3rem, 9vh, 6rem); }
+  .cols { display: grid; grid-template-columns: 1fr 1px 1fr; gap: clamp(1.5rem, 5vw, 6rem); width: min(1100px, 92%); }
+  .cols .sep { background: rgba(255,255,255,.55); }
+  .col { display: flex; flex-direction: column; align-items: center; }
+  .col svg { width: 64px; height: 64px; margin-bottom: 1.6rem; }
+  .col .kind { font-family: var(--title); color: var(--gold); letter-spacing: .25em; text-transform: uppercase; font-size: clamp(.8rem, 1.2vw, 1.05rem); }
+  .col h3 { font-family: var(--title); font-weight: 400; text-transform: uppercase; font-size: clamp(1.6rem, 3.4vw, 3.2rem); margin: .4rem 0 .9rem; }
+  .col .when { font-size: clamp(1rem, 1.6vw, 1.4rem); margin-bottom: 1.8rem; }
+
+  .btn {
+    display: inline-block; cursor: pointer; font-family: var(--body); text-decoration: none;
+    font-size: .85rem; letter-spacing: .2em; text-transform: uppercase;
+    padding: 1rem 2.2rem; border-radius: 999px; transition: transform .2s, background .2s, color .2s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.ghost { border: 2px solid #fff; color: #fff; background: transparent; }
+  .btn.ghost:hover { background: #fff; color: var(--red); }
+  .btn.gold { background: var(--gold); color: var(--gold-ink); border: 0; }
+  .btn.gold:hover { background: #f0c95c; }
+
+  /* ---------- 04 RSVP ---------- */
+  #rsvp { display: grid; grid-template-columns: 1fr 1.05fr; padding: 0; }
+  #rsvp .foto { background: url("img/casal-cao.jpg") 38% center / cover no-repeat; min-height: 40vh; }
+  .rsvp-body { padding: 7rem clamp(1.5rem, 6vw, 6rem) 5rem; display: flex; flex-direction: column; justify-content: center; }
+  #rsvp h2 { font-size: clamp(3rem, 7vw, 6.5rem); line-height: 1; }
+  .rsvp-body .lead { margin-top: 2.2rem; font-size: clamp(1.05rem, 1.6vw, 1.5rem); font-weight: 400; }
+  .rsvp-body .sub { margin-top: .5rem; font-style: italic; font-size: clamp(1rem, 1.5vw, 1.4rem); opacity: .9; }
+  form { margin-top: 2.5rem; max-width: 640px; }
+  .field {
+    width: 100%; border: 0; border-bottom: 2px solid var(--red); background: transparent;
+    font: italic 1.25rem var(--body); color: var(--text); padding: .6rem 0; outline: none; border-radius: 0;
+  }
+  .field::placeholder { color: var(--text); opacity: .85; }
+  .field:focus { border-bottom-color: var(--gold); }
+  .q { margin: 2rem 0 1rem; font-size: 1.25rem; }
+  .choices { display: flex; flex-wrap: wrap; gap: .8rem; margin-bottom: 2rem; }
+  .choices input { position: absolute; opacity: 0; pointer-events: none; }
+  .choices label {
+    cursor: pointer; padding: .55rem 1.5rem; border: 2px solid var(--red); border-radius: 999px;
+    color: var(--red); font-size: 1.1rem; transition: all .2s;
+  }
+  .choices input:checked + label { background: var(--red); color: #fff; }
+  .choices input:focus-visible + label { outline: 2px solid var(--gold); outline-offset: 2px; }
+  form .btn.gold { margin-top: 2.2rem; }
+  .ok { margin-top: 1rem; font-style: italic; min-height: 1.5em; }
+
+  /* ---------- 05 Presentes ---------- */
+  #presentes { align-items: center; text-align: center; padding: 6rem 1.5rem 5rem; }
+  #presentes .env { width: 46px; margin-bottom: 1.4rem; }
+  #presentes h2 { font-size: clamp(2.2rem, 5.5vw, 5rem); letter-spacing: .02em; }
+  #presentes .txt { max-width: 46rem; margin-top: 2rem; font-size: clamp(1rem, 1.55vw, 1.4rem); line-height: 1.6; }
+  #presentes .txt + .txt { font-style: italic; margin-top: 1rem; }
+  .iban {
+    width: min(760px, 100%); margin-top: 2.5rem; background: var(--cream); color: var(--red);
+    border-radius: 22px; padding: 1.4rem 2rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; text-align: left;
+  }
+  .iban small { display: block; font-size: .75rem; letter-spacing: .28em; text-transform: uppercase; }
+  .iban strong { font-family: var(--title); font-weight: 400; font-size: clamp(1.1rem, 2.6vw, 2rem); letter-spacing: .06em; }
+  .iban .btn { padding: .8rem 1.5rem; font-size: .8rem; }
+  .msg { width: min(760px, 100%); margin-top: 2rem; text-align: left; }
+  .msg label { display: block; font-size: .8rem; letter-spacing: .25em; text-transform: uppercase; margin-bottom: .7rem; }
+  .msg .row { display: flex; align-items: flex-end; gap: 1rem; }
+  .msg textarea {
+    flex: 1; height: 8.5rem; resize: none; background: transparent; color: #fff;
+    border: 2px solid rgba(255,255,255,.7); border-radius: 18px; padding: 1rem 1.2rem; font: italic 1.15rem var(--body); outline: none;
+  }
+  .msg textarea::placeholder { color: rgba(255,255,255,.7); }
+  .msg textarea:focus { border-color: var(--gold); }
+  .msg .ok { color: #fff; }
+
+  /* ---------- Mobile ---------- */
+  @media (max-width: 800px) {
+    nav { left: 0; justify-content: center; gap: 1rem; padding: 1.1rem .8rem; background: color-mix(in srgb, var(--bg, var(--cream)) 0%, transparent); }
+    nav a { font-size: .68rem; letter-spacing: .12em; }
+    .tag { display: none; }
+    #historia, #rsvp { grid-template-columns: 1fr; }
+    #historia { padding: 6rem 1.5rem 4rem; }
+    .moldura { justify-self: center; order: -1; margin-top: 1rem; max-width: 380px; }
+    .cols { grid-template-columns: 1fr; }
+    .cols .sep { height: 1px; width: 60%; justify-self: center; }
+    #casamento { padding: 6rem 0 3rem; }
+    #rsvp .foto { min-height: 55vh; }
+    .rsvp-body { padding: 3rem 1.5rem 4rem; }
+    .iban { flex-direction: column; align-items: flex-start; }
+    .msg .row { flex-direction: column; align-items: stretch; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<nav id="nav" aria-label="Principal">
+  <a href="#inicio">Início</a>
+  <a href="#casamento">O casamento</a>
+  <a href="#rsvp">RSVP</a>
+  <a href="#presentes">Presentes</a>
+</nav>
+
+<main>
+  <!-- 01 -->
+  <section id="inicio" data-theme="light">
+    <h1>Rita e Vasco</h1>
+    <p class="convite">Convidamo-vos para o nosso casamento</p>
+    <p class="data">08 de Maio de 2027, 14h30</p>
+    <p class="locais"><em>Cerimónia</em>, Mosteiro de Grijó · <em>Jantar e Festa</em>, The Astoria</p>
+    <span class="tag">01 · Início</span>
+  </section>
+
+  <!-- 02 -->
+  <section id="historia" data-theme="light" data-nav="#inicio">
+    <div>
+      <p class="eyebrow">A nossa história</p>
+      <h2>Vamos<br>casar!</h2>
+      <p>5 anos, uma casa e um cão depois, chegou o momento de celebrar tudo o que construímos juntos e dar o próximo passo nesta história!</p>
+      <p>Queremos muito celebrar este dia com as pessoas que fazem parte da nossa história. Contamos convosco?</p>
+      <svg class="wave" viewBox="0 0 360 50" fill="none" stroke="#ae3e46" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+        <path d="M2 18c30-14 50 8 80 0s50-14 80-2 50 6 80-4 50-6 80 0 30 4 36 2"/>
+        <path d="M2 34c30-14 50 8 80 0s50-14 80-2 50 6 80-4 50-6 80 0 30 4 36 2" opacity=".75"/>
+      </svg>
+    </div>
+    <div class="moldura"><img src="img/pedido.jpg" alt="Rita e Vasco, ela a mostrar o anel de noivado" loading="lazy"></div>
+    <span class="tag">02 · Vamos casar</span>
+  </section>
+
+  <!-- 03 -->
+  <section id="casamento" class="red" data-theme="red">
+    <h2>O casamento</h2>
+    <div class="cols">
+      <div class="col">
+        <svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M32 4v10M27 8h10M12 60V30L32 15l20 15v30M6 60h52M26 60V44a6 6 0 0 1 12 0v16"/>
+        </svg>
+        <span class="kind">Cerimónia</span>
+        <h3>Mosteiro de Grijó</h3>
+        <p class="when">08 de Maio, 14h30</p>
+        <a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Mosteiro+de+Grij%C3%B3">Ver no mapa</a>
+      </div>
+      <div class="sep"></div>
+      <div class="col">
+        <svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 8h28v12a14 14 0 0 1-28 0zM18 18h28M32 34v22M22 58h20"/>
+        </svg>
+        <span class="kind">Jantar e Festa</span>
+        <h3>The Astoria</h3>
+        <p class="when">depois da cerimónia</p>
+        <a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=The+Astoria+Porto">Ver no mapa</a>
+      </div>
+    </div>
+    <span class="tag">03 · O casamento</span>
+  </section>
+
+  <!-- 04 -->
+  <section id="rsvp" data-theme="light">
+    <div class="foto" role="img" aria-label="Rita, Vasco e o cão"></div>
+    <div class="rsvp-body">
+      <h2>RSVP</h2>
+      <p class="lead">Confirmem, por favor, até 13 de março de 2027.</p>
+      <p class="sub">Queremos muito celebrar convosco!</p>
+      <form id="rsvpForm" name="rsvp" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="rsvp">
+        <p hidden><label>Não preencher: <input name="bot-field"></label></p>
+        <input class="field" name="nomes" placeholder="Nome(s)" aria-label="Nome(s)" required>
+        <p class="q">Vão estar presentes?</p>
+        <div class="choices">
+          <input type="radio" name="presenca" id="sim" value="Sim, claro!" checked><label for="sim">Sim, claro!</label>
+          <input type="radio" name="presenca" id="nao" value="Infelizmente não"><label for="nao">Infelizmente não</label>
+        </div>
+        <input class="field" name="restricoes" placeholder="Restrições alimentares / alergias" aria-label="Restrições alimentares / alergias">
+        <button class="btn gold" type="submit">Confirmar presença</button>
+        <p class="ok" id="rsvpOk" role="status"></p>
+      </form>
+    </div>
+    <span class="tag">04 · RSVP</span>
+  </section>
+
+  <!-- 05 -->
+  <section id="presentes" class="red" data-theme="red">
+    <svg class="env" viewBox="0 0 46 34" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+      <rect x="1.5" y="1.5" width="43" height="31" rx="3"/><path d="M2 4l21 15L44 4"/>
+      <path d="M23 15.5c-3-2.6-4-3.6-4-5a2.2 2.2 0 0 1 4-1 2.2 2.2 0 0 1 4 1c0 1.400-1 2.400-4 5z" fill="#ae3e46" stroke-width="1.4"/>
+    </svg>
+    <h2>Lista de presentes</h2>
+    <p class="txt">Para esta nova etapa, sentimos que já temos tudo o que precisamos. Agora só nos falta fazer as malas e aproveitar uns dias longe da rotina!</p>
+    <p class="txt">Se quiserem contribuir para a nossa próxima aventura, prometemos trazer boas histórias.</p>
+    <div class="iban">
+      <div><small>IBAN · Rita e Vasco</small><strong id="iban">PT50 0023 0000 4572 7569 8639 4</strong></div>
+      <button class="btn gold" id="copiar" type="button">Copiar</button>
+    </div>
+    <form class="msg" id="msgForm" name="mensagens" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="mensagens">
+      <p hidden><label>Não preencher: <input name="bot-field"></label></p>
+      <label for="msg">Mensagem para os noivos</label>
+      <div class="row">
+        <textarea id="msg" name="mensagem" placeholder="Escrevam-nos umas palavras…" required></textarea>
+        <button class="btn gold" type="submit">Enviar</button>
+      </div>
+      <p class="ok" id="msgOk" role="status"></p>
+    </form>
+    <span class="tag">05 · Presentes</span>
+  </section>
+</main>
+
+<script>
+  /* Os formulários são recebidos pelo Netlify Forms (painel Forms → exportar CSV). */
+  async function enviar(form, okEl, okMsg) {
+    const btn = form.querySelector("button[type=submit]"); btn.disabled = true;
+    try {
+      const r = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams(new FormData(form)).toString() });
+      if (!r.ok) throw new Error();
+      okEl.textContent = okMsg; form.reset();
+    } catch { okEl.textContent = "Algo correu mal. Tentem novamente, por favor."; }
+    btn.disabled = false;
+  }
+  document.getElementById("rsvpForm").addEventListener("submit", e => {
+    e.preventDefault(); enviar(e.target, document.getElementById("rsvpOk"), "Obrigado! Até lá. ♥");
+  });
+  document.getElementById("msgForm").addEventListener("submit", e => {
+    e.preventDefault(); enviar(e.target, document.getElementById("msgOk"), "Obrigado pelas palavras! ♥");
+  });
+
+  document.getElementById("copiar").addEventListener("click", async e => {
+    const btn = e.currentTarget, iban = document.getElementById("iban").textContent;
+    try { await navigator.clipboard.writeText(iban); } catch {
+      const r = document.createRange(); r.selectNode(document.getElementById("iban"));
+      getSelection().removeAllRanges(); getSelection().addRange(r); document.execCommand("copy");
+    }
+    btn.textContent = "Copiado!"; setTimeout(() => btn.textContent = "Copiar", 1800);
+  });
+
+  /* Menu: destaque da secção ativa e cor consoante o fundo */
+  const nav = document.getElementById("nav"), links = [...nav.querySelectorAll("a")];
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      const s = en.target;
+      nav.classList.toggle("on-red", s.dataset.theme === "red");
+      const id = s.dataset.nav || "#" + s.id;
+      links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === id));
+    });
+  }, { rootMargin: "-45% 0px -50% 0px" });
+  document.querySelectorAll("section").forEach(s => io.observe(s));
+</script>
+</body>
+</html>
