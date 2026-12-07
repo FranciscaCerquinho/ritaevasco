@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Backoffice · Rita e Vasco</title>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Slab:wght@400;500&family=Noto+Serif:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+  :root { --red:#ae3e46; --text:#c14d51; --cream:#fdfaf6; --gold:#e8bd45; --ink:#6b2128; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Noto Serif", Georgia, serif; background: var(--cream); color: var(--text); padding: 2.5rem clamp(1rem, 5vw, 5rem); }
+  h1 { font: 500 clamp(2rem,5vw,3.5rem) "Josefin Slab", serif; color: var(--red); text-transform: uppercase; }
+  h2 { font: 500 1.6rem "Josefin Slab", serif; color: var(--red); text-transform: uppercase; margin: 2.5rem 0 .8rem; }
+  .btn { cursor: pointer; border: 0; border-radius: 999px; background: var(--gold); color: var(--ink); font: .8rem "Noto Serif", serif; letter-spacing: .18em; text-transform: uppercase; padding: .85rem 1.6rem; }
+  .btn.ghost { background: transparent; border: 2px solid var(--red); color: var(--red); }
+  input { font: italic 1.15rem "Noto Serif", serif; color: var(--text); border: 0; border-bottom: 2px solid var(--red); background: transparent; padding: .5rem 0; outline: none; width: 260px; max-width: 100%; }
+  #login { margin-top: 2rem; display: flex; gap: 1.2rem; align-items: flex-end; flex-wrap: wrap; }
+  #erro { margin-top: 1rem; font-style: italic; }
+  #painel { display: none; }
+  .barra { display: flex; gap: .8rem; flex-wrap: wrap; align-items: center; margin-top: 1.5rem; }
+  .totais { margin-top: 1.2rem; display: flex; gap: 2rem; flex-wrap: wrap; }
+  .totais div { font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; }
+  .totais b { display: block; font: 500 2.4rem "Josefin Slab", serif; letter-spacing: 0; color: var(--red); }
+  .tabela { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+  th { text-align: left; font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; border-bottom: 2px solid var(--red); padding: .6rem .8rem .6rem 0; }
+  td { padding: .6rem .8rem .6rem 0; border-bottom: 1px solid rgba(174,62,70,.2); vertical-align: top; }
+</style>
+</head>
+<body>
+<h1>Backoffice</h1>
+
+<form id="login">
+  <input type="password" id="pass" placeholder="Password" autocomplete="current-password" required>
+  <button class="btn" type="submit">Entrar</button>
+</form>
+<p id="erro" role="alert"></p>
+
+<div id="painel">
+  <div class="barra">
+    <button class="btn" id="xlsRsvp">Descarregar RSVP (Excel)</button>
+    <button class="btn" id="xlsMsg">Descarregar mensagens (Excel)</button>
+    <button class="btn ghost" id="refresh">Atualizar</button>
+    <button class="btn ghost" id="sair">Sair</button>
+  </div>
+  <div class="totais">
+    <div><b id="tTotal">0</b>respostas</div>
+    <div><b id="tSim">0</b>vão</div>
+    <div><b id="tNao">0</b>não vão</div>
+    <div><b id="tMsg">0</b>mensagens</div>
+  </div>
+  <h2>RSVP</h2>
+  <div class="tabela"><table id="tRsvp"></table></div>
+  <h2>Mensagens</h2>
+  <div class="tabela"><table id="tMsgTab"></table></div>
+</div>
+
+<script>
+  let dados = null, pass = sessionStorage.getItem("bo") || "";
+  const $ = id => document.getElementById(id);
+  const fmt = iso => new Date(iso).toLocaleString("pt-PT", { dateStyle: "short", timeStyle: "short" });
+  const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  const COLS = {
+    rsvp: [["data", "Data"], ["nomes", "Nome(s)"], ["presenca", "Presença"], ["restricoes", "Restrições / alergias"]],
+    mensagens: [["data", "Data"], ["mensagem", "Mensagem"]]
+  };
+
+  function tabela(el, linhas, cols) {
+    el.innerHTML = "<tr>" + cols.map(c => `<th>${c[1]}</th>`).join("") + "</tr>" +
+      (linhas.length ? linhas.map(l => "<tr>" + cols.map(c => `<td>${esc(c[0] === "data" ? fmt(l.data) : l[c[0]])}</td>`).join("") + "</tr>").join("")
+                     : `<tr><td colspan="${cols.length}"><em>Ainda sem respostas.</em></td></tr>`);
+  }
+
+  function render() {
+    const r = dados.rsvp, sim = r.filter(x => /^sim/i.test(x.presenca)).length;
+    $("tTotal").textContent = r.length; $("tSim").textContent = sim;
+    $("tNao").textContent = r.length - sim; $("tMsg").textContent = dados.mensagens.length;
+    tabela($("tRsvp"), r, COLS.rsvp); tabela($("tMsgTab"), dados.mensagens, COLS.mensagens);
+  }
+
+  async function carregar() {
+    $("erro").textContent = "";
+    try {
+      const r = await fetch("/.netlify/functions/respostas", { method: "POST", body: JSON.stringify({ password: pass }) });
+      if (r.status === 401) { sessionStorage.removeItem("bo"); $("erro").textContent = "Password errada."; return false; }
+      if (!r.ok) { $("erro").textContent = "Erro ao obter as respostas."; return false; }
+      dados = await r.json(); sessionStorage.setItem("bo", pass);
+      $("login").style.display = "none"; $("painel").style.display = "block"; render(); return true;
+    } catch { $("erro").textContent = "Não foi possível ligar ao servidor."; return false; }
+  }
+
+  /* Excel: ficheiro .xls (tabela HTML) com UTF-8, abre diretamente no Excel com acentos e colunas certas */
+  function excel(nome, linhas, cols) {
+    const html = `<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8"></head><body><table>` +
+      "<tr>" + cols.map(c => `<th>${c[1]}</th>`).join("") + "</tr>" +
+      linhas.map(l => "<tr>" + cols.map(c => `<td>${esc(c[0] === "data" ? fmt(l.data) : l[c[0]])}</td>`).join("") + "</tr>").join("") +
+      "</table></body></html>";
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([html], { type: "application/vnd.ms-excel;charset=utf-8" }));
+    a.download = nome; a.click(); URL.revokeObjectURL(a.href);
+  }
+
+  $("login").addEventListener("submit", e => { e.preventDefault(); pass = $("pass").value; carregar(); });
+  $("refresh").onclick = carregar;
+  $("sair").onclick = () => { sessionStorage.removeItem("bo"); location.reload(); };
+  $("xlsRsvp").onclick = () => excel("rsvp.xls", dados.rsvp, COLS.rsvp);
+  $("xlsMsg").onclick = () => excel("mensagens.xls", dados.mensagens, COLS.mensagens);
+  if (pass) carregar();
+</script>
+</body>
+</html>
