@@ -83,7 +83,7 @@
   async function carregar() {
     $("erro").textContent = "";
     try {
-      const r = await fetch("/.netlify/functions/respostas", { method: "POST", body: JSON.stringify({ password: pass }) });
+      const r = await fetch("/api/respostas", { method: "POST", body: JSON.stringify({ password: pass }) });
       if (r.status === 401) { sessionStorage.removeItem("bo"); $("erro").textContent = "Password errada."; return false; }
       if (!r.ok) { $("erro").textContent = "Erro ao obter as respostas."; return false; }
       dados = await r.json(); sessionStorage.setItem("bo", pass);
