@@ -1,0 +1,9 @@
+{
+  "name": "ritaevasco",
+  "main": "src/worker.js",
+  "compatibility_date": "2025-01-01",
+  "assets": { "directory": "./public", "binding": "ASSETS", "html_handling": "auto-trailing-slash" },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "ritaevasco", "database_id": "COLA-AQUI-O-DATABASE-ID" }
+  ]
+}
