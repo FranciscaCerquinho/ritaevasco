@@ -4,6 +4,6 @@
   "compatibility_date": "2025-01-01",
   "assets": { "directory": "./public", "binding": "ASSETS", "html_handling": "auto-trailing-slash" },
   "d1_databases": [
-    { "binding": "DB", "database_name": "ritaevasco", "database_id": "COLA-AQUI-O-DATABASE-ID" }
+    { "binding": "DB", "database_name": "ritaevasco", "database_id": "4beb4871-3755-480f-b551-37bd53d1f6bf" }
   ]
 }
