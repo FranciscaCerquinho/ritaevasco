@@ -15,7 +15,7 @@ async function submit(request, env) {
   const form = f.get("form-name");
   if (!CAMPOS[form]) return new Response("Formulário inválido", { status: 400 });
   const dados = {};
-  for (const c of CAMPOS[form]) dados[c] = String(f.get(c) ?? "").slice(0, 2000);
+  for (const c of CAMPOS[form]) dados[c] = f.getAll(c).map(v => String(v).trim()).filter(Boolean).join(", ").slice(0, 2000);
   if (!(dados.nomes || dados.mensagem)) return new Response("Campos em falta", { status: 400 });
   await env.DB.prepare("INSERT INTO respostas (form, criado, dados) VALUES (?, ?, ?)")
     .bind(form, new Date().toISOString(), JSON.stringify(dados)).run();

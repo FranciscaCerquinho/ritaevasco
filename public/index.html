@@ -85,20 +85,14 @@
   .locais { margin-top: 1.2vh; font-size: min(1.9vw, 3.1vh); padding: 0 1rem; }
 
   /* ---------- 02 Vamos casar ---------- */
-  #historia {
-    display: grid; grid-template-columns: 1fr 1fr; align-items: center;
-    gap: clamp(2rem, 6vw, 7rem); padding: 6rem clamp(1.5rem, 9vw, 9rem);
-  }
+  #historia { display: grid; grid-template-columns: 1fr 1fr; padding: 0; gap: 0; }
+  #historia .foto { background: url("img/pedido.jpg") 50% 28% / cover no-repeat; min-height: 100vh; }
+  .hist-body { padding: 7rem clamp(1.5rem, 6vw, 6rem) 5rem; display: flex; flex-direction: column; justify-content: center; }
   .eyebrow { font-size: .85rem; letter-spacing: .3em; text-transform: uppercase; }
-  #historia h2 { font-size: clamp(3rem, 7.5vw, 7rem); line-height: 1.02; margin: 1rem 0 2.5rem; }
-  #historia p { font-size: clamp(1rem, 1.55vw, 1.45rem); line-height: 1.6; max-width: 34ch; }
+  #historia h2 { font-size: clamp(2.6rem, 5.6vw, 6rem); line-height: 1; margin: 1rem 0 2rem; white-space: nowrap; }
+  #historia p { font-size: clamp(1.05rem, 1.7vw, 1.6rem); line-height: 1.55; }
   #historia p + p { margin-top: 1rem; font-style: italic; }
-  .wave { display: block; margin-top: 3.2rem; width: min(60%, 360px); height: auto; }
-  .moldura {
-    justify-self: end; width: min(100%, 520px);
-    border: 2px solid var(--red); border-radius: 36px; padding: 16px;
-  }
-  .moldura img { display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: 50% 30%; border-radius: 24px; }
+  .wave { display: block; margin-top: 2.8rem; width: min(60%, 360px); height: auto; }
 
   /* ---------- 03 O casamento ---------- */
   #casamento { align-items: center; text-align: center; }
@@ -136,6 +130,11 @@
   }
   .field::placeholder { color: var(--text); opacity: .85; }
   .field:focus { border-bottom-color: var(--gold); }
+  .nome-row { display: flex; align-items: flex-end; gap: 1rem; margin-bottom: .4rem; }
+  .nome-row .field { flex: 1; min-width: 0; }
+  .add, .rm { cursor: pointer; background: transparent; border: 2px solid var(--red); color: var(--red); border-radius: 999px; font: .78rem var(--body); letter-spacing: .12em; text-transform: uppercase; padding: .55rem 1.1rem; white-space: nowrap; transition: all .2s; }
+  .add:hover, .rm:hover { background: var(--red); color: #fff; }
+  .rm { padding: .55rem .9rem; font-size: 1rem; line-height: 1; letter-spacing: 0; }
   .q { margin: 2rem 0 1rem; font-size: 1.25rem; }
   .choices { display: flex; flex-wrap: wrap; gap: .8rem; margin-bottom: 2rem; }
   .choices input { position: absolute; opacity: 0; pointer-events: none; }
@@ -178,8 +177,9 @@
     nav a { font-size: .68rem; letter-spacing: .12em; }
     .tag { display: none; }
     #historia, #rsvp { grid-template-columns: 1fr; }
-    #historia { padding: 6rem 1.5rem 4rem; }
-    .moldura { justify-self: center; order: -1; margin-top: 1rem; max-width: 380px; }
+    #historia .foto { min-height: 55vh; }
+    .hist-body { padding: 3rem 1.5rem 4rem; }
+    #historia h2 { white-space: normal; }
     .cols { grid-template-columns: 1fr; }
     .cols .sep { height: 1px; width: 60%; justify-self: center; }
     #casamento { padding: 6rem 0 3rem; }
@@ -212,9 +212,10 @@
 
   <!-- 02 -->
   <section id="historia" data-theme="light" data-nav="#inicio">
-    <div>
+    <div class="foto" role="img" aria-label="Rita e Vasco, ela a mostrar o anel de noivado"></div>
+    <div class="hist-body">
       <p class="eyebrow">A nossa história</p>
-      <h2>Vamos<br>casar!</h2>
+      <h2>Vamos casar!</h2>
       <p>5 anos, uma casa e um cão depois, chegou o momento de celebrar tudo o que construímos juntos e dar o próximo passo!</p>
       <p>Queremos muito celebrar este dia com as pessoas que fazem parte da nossa história. Contamos convosco?</p>
       <svg class="wave" viewBox="0 0 360 50" fill="none" stroke="#ae3e46" stroke-width="3" stroke-linecap="round" aria-hidden="true">
@@ -222,7 +223,6 @@
         <path d="M2 34c30-14 50 8 80 0s50-14 80-2 50 6 80-4 50-6 80 0 30 4 36 2" opacity=".75"/>
       </svg>
     </div>
-    <div class="moldura"><img src="img/pedido.jpg" alt="Rita e Vasco, ela a mostrar o anel de noivado" loading="lazy"></div>
     <span class="tag">02 · Vamos casar</span>
   </section>
 
@@ -263,7 +263,12 @@
       <form id="rsvpForm" name="rsvp" method="POST">
         <input type="hidden" name="form-name" value="rsvp">
         <p hidden><label>Não preencher: <input name="bot-field"></label></p>
-        <input class="field" name="nomes" placeholder="Nome(s)" aria-label="Nome(s)" required>
+        <div id="nomes">
+          <div class="nome-row">
+            <input class="field" name="nomes" placeholder="Nome" aria-label="Nome" required>
+            <button type="button" class="add" id="addConvidado">+ Adicionar convidado</button>
+          </div>
+        </div>
         <p class="q">Vão estar presentes?</p>
         <div class="choices">
           <input type="radio" name="presenca" id="sim" value="Sim, claro!" checked><label for="sim">Sim, claro!</label>
@@ -316,8 +321,18 @@
     } catch { okEl.textContent = "Algo correu mal. Tentem novamente, por favor."; }
     btn.disabled = false;
   }
-  document.getElementById("rsvpForm").addEventListener("submit", e => {
-    e.preventDefault(); enviar(e.target, document.getElementById("rsvpOk"), "Obrigado! Até lá. ♥");
+  const nomes = document.getElementById("nomes");
+  document.getElementById("addConvidado").addEventListener("click", () => {
+    const row = document.createElement("div"); row.className = "nome-row";
+    row.innerHTML = '<input class="field" name="nomes" placeholder="Nome do convidado" aria-label="Nome do convidado" required>' +
+                    '<button type="button" class="rm" aria-label="Remover convidado">×</button>';
+    row.querySelector(".rm").onclick = () => row.remove();
+    nomes.appendChild(row); row.querySelector("input").focus();
+  });
+  document.getElementById("rsvpForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    await enviar(e.target, document.getElementById("rsvpOk"), "Obrigado! Até lá. ♥");
+    nomes.querySelectorAll(".nome-row:not(:first-child)").forEach(r => r.remove());
   });
   document.getElementById("msgForm").addEventListener("submit", e => {
     e.preventDefault(); enviar(e.target, document.getElementById("msgOk"), "Obrigado pelas palavras! ♥");
