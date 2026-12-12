@@ -22,17 +22,33 @@ async function submit(request, env) {
   return new Response("ok");
 }
 
-async function respostas(request, env) {
-  if (!env.BACKOFFICE_PASSWORD) return json({ erro: "Password não configurada" }, 500);
-  let pass = ""; try { pass = (await request.json()).password || ""; } catch {}
-  if (!(await igual(pass, env.BACKOFFICE_PASSWORD))) {
+// Valida a password; devolve [corpo do pedido, erro].
+async function autenticar(request, env) {
+  if (!env.BACKOFFICE_PASSWORD) return [null, json({ erro: "Password não configurada" }, 500)];
+  let body = {}; try { body = await request.json(); } catch {}
+  if (!(await igual(body.password || "", env.BACKOFFICE_PASSWORD))) {
     await new Promise(r => setTimeout(r, 800));
-    return json({ erro: "Password errada" }, 401);
+    return [null, json({ erro: "Password errada" }, 401)];
   }
-  const { results } = await env.DB.prepare("SELECT form, criado, dados FROM respostas ORDER BY criado").all();
+  return [body, null];
+}
+
+async function respostas(request, env) {
+  const [, erro] = await autenticar(request, env);
+  if (erro) return erro;
+  const { results } = await env.DB.prepare("SELECT id, form, criado, dados FROM respostas ORDER BY criado").all();
   const out = { rsvp: [], mensagens: [] };
-  for (const r of results) out[r.form]?.push({ data: r.criado, ...JSON.parse(r.dados) });
+  for (const r of results) out[r.form]?.push({ id: r.id, data: r.criado, ...JSON.parse(r.dados) });
   return json(out);
+}
+
+async function apagar(request, env) {
+  const [body, erro] = await autenticar(request, env);
+  if (erro) return erro;
+  const id = Number(body.id);
+  if (!Number.isInteger(id)) return json({ erro: "ID inválido" }, 400);
+  await env.DB.prepare("DELETE FROM respostas WHERE id = ?").bind(id).run();
+  return json({ ok: true });
 }
 
 export default {
@@ -40,6 +56,7 @@ export default {
     const { pathname } = new URL(request.url);
     if (request.method === "POST" && pathname === "/api/submit") return submit(request, env);
     if (request.method === "POST" && pathname === "/api/respostas") return respostas(request, env);
+    if (request.method === "POST" && pathname === "/api/apagar") return apagar(request, env);
     return env.ASSETS.fetch(request);
   },
 };

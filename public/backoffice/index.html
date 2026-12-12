@@ -25,6 +25,8 @@
   .tabela { overflow-x: auto; }
   table { border-collapse: collapse; width: 100%; font-size: .95rem; }
   th { text-align: left; font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; border-bottom: 2px solid var(--red); padding: .6rem .8rem .6rem 0; }
+  .del { cursor: pointer; background: transparent; border: 1.5px solid var(--red); color: var(--red); border-radius: 999px; font: .7rem "Noto Serif", serif; letter-spacing: .12em; text-transform: uppercase; padding: .35rem .8rem; }
+  .del:hover { background: var(--red); color: #fff; }
   td { padding: .6rem .8rem .6rem 0; border-bottom: 1px solid rgba(174,62,70,.2); vertical-align: top; }
 </style>
 </head>
@@ -68,10 +70,20 @@
   };
 
   function tabela(el, linhas, cols) {
-    el.innerHTML = "<tr>" + cols.map(c => `<th>${c[1]}</th>`).join("") + "</tr>" +
-      (linhas.length ? linhas.map(l => "<tr>" + cols.map(c => `<td>${esc(c[0] === "data" ? fmt(l.data) : l[c[0]])}</td>`).join("") + "</tr>").join("")
-                     : `<tr><td colspan="${cols.length}"><em>Ainda sem respostas.</em></td></tr>`);
+    el.innerHTML = "<tr>" + cols.map(c => `<th>${c[1]}</th>`).join("") + "<th></th></tr>" +
+      (linhas.length ? linhas.map(l => "<tr>" + cols.map(c => `<td>${esc(c[0] === "data" ? fmt(l.data) : l[c[0]])}</td>`).join("") +
+                         `<td><button class="del" data-id="${l.id}" title="Eliminar">Eliminar</button></td></tr>`).join("")
+                     : `<tr><td colspan="${cols.length + 1}"><em>Ainda sem respostas.</em></td></tr>`);
   }
+
+  document.addEventListener("click", async e => {
+    const b = e.target.closest(".del"); if (!b) return;
+    const linha = b.closest("tr").children[1].textContent;
+    if (!confirm(`Eliminar esta resposta?\n\n${linha.slice(0, 120)}\n\nEsta ação não pode ser desfeita.`)) return;
+    b.disabled = true;
+    const r = await fetch("/api/apagar", { method: "POST", body: JSON.stringify({ password: pass, id: Number(b.dataset.id) }) });
+    if (r.ok) carregar(); else { b.disabled = false; alert("Não foi possível eliminar."); }
+  });
 
   function render() {
     const r = dados.rsvp, sim = r.filter(x => /^sim/i.test(x.presenca)).length;

@@ -331,7 +331,7 @@
   });
   document.getElementById("rsvpForm").addEventListener("submit", async e => {
     e.preventDefault();
-    await enviar(e.target, document.getElementById("rsvpOk"), "Obrigado! Até lá. ♥");
+    await enviar(e.target, document.getElementById("rsvpOk"), "Obrigado! Até dia 8 de Maio!");
     nomes.querySelectorAll(".nome-row:not(:first-child)").forEach(r => r.remove());
   });
   document.getElementById("msgForm").addEventListener("submit", e => {
